@@ -1,0 +1,24 @@
+{
+  "entry": "gear",
+  "params": {
+    "teeth": 20,
+    "module": 2,
+    "pressure_angle": 20,
+    "thickness": 8,
+    "bore_diameter": 8,
+    "keyway": false,
+    "name": "Gear"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "teeth": 20,
+        "commands_run": 5,
+        "body": "Gear"
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

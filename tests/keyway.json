@@ -1,0 +1,27 @@
+{
+  "entry": "gear",
+  "params": {
+    "teeth": 20,
+    "module": 2,
+    "pressure_angle": 20,
+    "thickness": 8,
+    "bore_diameter": 8,
+    "keyway": true,
+    "keyway_width": 4,
+    "keyway_depth": 2,
+    "keyway_angle": 0,
+    "name": "GearKeyed"
+  },
+  "expect": {
+    "reply": {
+      "result": {
+        "teeth": 20,
+        "commands_run": 9,
+        "body": "GearKeyed"
+      }
+    },
+    "model": {
+      "body_count": 1
+    }
+  }
+}

@@ -8,6 +8,8 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      SOLIDCRAFT_VERSION: v0.47.0
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -21,3 +23,28 @@ jobs:
         run: cargo clippy --all-targets -- -D warnings
       - name: Format
         run: cargo fmt --check
+      - name: Install wasm-tools
+        uses: taiki-e/install-action@v2
+        with:
+          tool: wasm-tools
+      - name: Stage the plugin package
+        run: |
+          mkdir -p stage/gear-generator/tests
+          cp plugin.json README.md LICENSE stage/gear-generator/
+          cp tests/*.json stage/gear-generator/tests/
+          wasm-tools component new \
+            target/wasm32-unknown-unknown/release/solidcraft_plugin_gear.wasm \
+            -o stage/gear-generator/gear-generator.wasm
+      - name: Download the SolidCraft CLI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/solidcraft"
+          gh release download "$SOLIDCRAFT_VERSION" \
+            --repo tangency-labs/solidcraft \
+            --pattern 'solidcraft-*-linux-x86_64.tar.gz' \
+            --dir "$RUNNER_TEMP/solidcraft"
+          tar -xzf "$RUNNER_TEMP"/solidcraft/solidcraft-*-linux-x86_64.tar.gz -C "$RUNNER_TEMP/solidcraft"
+          echo "$RUNNER_TEMP/solidcraft/solidcraft-${SOLIDCRAFT_VERSION#v}-linux-x86_64/bin" >> "$GITHUB_PATH"
+      - name: Plugin tests
+        run: solidcraft-cli plugin test stage/gear-generator --require-cases

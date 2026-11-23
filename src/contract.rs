@@ -31,9 +31,9 @@ pub fn input_schema_json() -> Value {
             "thickness": { "type": "number", "minimum": 1, "maximum": 300, "default": 8, "unit": "мм", "title": "Толщина венца", "description": "Ширина венца: на сколько выдавливается шестерня." },
             "bore_diameter": { "type": "number", "minimum": 0, "maximum": 400, "default": 8, "unit": "мм", "title": "Диаметр отверстия", "description": "Диаметр центрального отверстия, 0 — без отверстия." },
             "keyway": { "type": "boolean", "default": false, "title": "Шпоночный паз", "description": "Прорезать паз под шпонку в отверстии (нужно отверстие)." },
-            "keyway_width": { "type": "number", "minimum": 0.5, "maximum": 50, "default": 4, "unit": "мм", "title": "Ширина шпонки", "description": "Ширина паза; должна быть меньше диаметра отверстия." },
-            "keyway_depth": { "type": "number", "minimum": 0.5, "maximum": 100, "default": 2, "unit": "мм", "title": "Глубина паза", "description": "Насколько паз уходит в материал от края отверстия; не должен прорезать зубья." },
-            "keyway_angle": { "type": "number", "minimum": -360, "maximum": 360, "default": 0, "unit": "°", "title": "Положение паза", "description": "Угол, куда смотрит паз (0 — вдоль +X)." },
+            "keyway_width": { "type": "number", "minimum": 0.5, "maximum": 50, "default": 4, "unit": "мм", "title": "Ширина шпонки", "description": "Ширина паза; должна быть меньше диаметра отверстия.", "x-solidcraft-visible-when": { "field": "keyway", "eq": true } },
+            "keyway_depth": { "type": "number", "minimum": 0.5, "maximum": 100, "default": 2, "unit": "мм", "title": "Глубина паза", "description": "Насколько паз уходит в материал от края отверстия; не должен прорезать зубья.", "x-solidcraft-visible-when": { "field": "keyway", "eq": true } },
+            "keyway_angle": { "type": "number", "minimum": -360, "maximum": 360, "default": 0, "unit": "°", "title": "Положение паза", "description": "Угол, куда смотрит паз (0 — вдоль +X).", "x-solidcraft-visible-when": { "field": "keyway", "eq": true } },
             "name": { "type": "string", "default": "Gear", "minLength": 1, "maxLength": 64, "title": "Имя", "description": "Имя эскиза, выдавливания и тела." }
         }
     })

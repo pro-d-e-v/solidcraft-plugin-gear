@@ -17,13 +17,15 @@ installed**.
 
 ## Status
 
-SolidCraft 0.41.0 ships the phase 1 wasm host (PR #15112), and this plugin
+SolidCraft 0.47.0 runs the phase 1 wasm host (PR #15112), and this plugin
 (version 0.4.0) runs in it: install the release zip, and
-**Plugins › Создать шестерню…** opens the parameter dialog. The plugin's static
+**Plugins › Создать шестерню…** or the **Model** tab opens the parameter dialog.
+The keyway fields appear only when the keyway is on. The plugin's static
 manifest is parsed by `craft-plugin`, and the tests run the component through
 the real `craft-plugin-wasm` sandbox (fresh
 instance, fuel, transaction commit and rollback). The geometry and the emitted
-commands are verified against the current engine through its MCP surface.
+commands are verified against the current engine through its MCP surface, and
+`solidcraft-cli plugin test` checks the package in CI.
 
 The plugin's UI is in Russian: the menu entry, the field labels, units and
 descriptions all come from the manifest's schema, which the host draws.
@@ -65,7 +67,7 @@ features in the timeline, fully undoable. `solidcraft-cli snapshot --in gear.sc
 
    The folder must hold `plugin.json` and `gear-generator.wasm`.
 3. Restart SolidCraft if you unpacked by hand. The plugin appears under
-   Preferences › Plugins, and its entry in the Plugins menu.
+   Preferences › Plugins, in the Plugins menu and on the Model tab.
 
 Installing a newer version over an older one asks for confirmation, because the
 plugin id is the same.
@@ -75,7 +77,7 @@ install the latest release once phase 4 of
 [RFC 0002](https://github.com/tangency-labs/solidcraft/blob/main/docs/rfcs/0002-plugins.md)
 lands (install from a GitHub release, proposed in
 [#1221](https://github.com/tangency-labs/solidcraft/issues/1221#issuecomment-6862497847));
-it is not in SolidCraft 0.41.0, so the steps above are the way in today.
+it is not in SolidCraft 0.47.0, so the steps above are the way in today.
 
 ## Parameters
 

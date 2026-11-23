@@ -140,15 +140,18 @@ fn default_params() -> Value {
     })
 }
 
-/// The manifest's menu slot names the entry the way the user sees it.
+/// The manifest's slots put the entry in the Plugins menu and on the Model tab.
 #[test]
-fn the_entry_carries_a_menu_slot() {
+fn the_entry_carries_a_menu_and_ribbon_slot() {
     let manifest = parsed_manifest();
     let entry = &manifest.runtime.expect("runtime").entries[0];
-    let slot = &entry.slots[0];
-    let slot = serde_json::to_value(slot).unwrap_or_default();
-    assert_eq!(slot["kind"], "menu");
-    assert_eq!(slot["name"], "Создать шестерню…");
+    assert_eq!(entry.slots.len(), 2);
+    let menu = serde_json::to_value(&entry.slots[0]).unwrap_or_default();
+    assert_eq!(menu["kind"], "menu");
+    assert_eq!(menu["name"], "Создать шестерню…");
+    let ribbon = serde_json::to_value(&entry.slots[1]).unwrap_or_default();
+    assert_eq!(ribbon["kind"], "ribbon");
+    assert_eq!(ribbon["name"], "Model");
 }
 
 /// With the keyway on, the cut sketch and extrude follow the main extrude.
