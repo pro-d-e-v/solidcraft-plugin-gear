@@ -17,7 +17,7 @@ installed**.
 
 ## Status
 
-SolidCraft 0.47.0 runs the phase 1 wasm host (PR #15112), and this plugin
+SolidCraft 0.49.1 runs the phase 1 wasm host (PR #15112), and this plugin
 (version 0.4.0) runs in it: install the release zip, and
 **Plugins › Создать шестерню…** or the **Model** tab opens the parameter dialog.
 The keyway fields appear only when the keyway is on. The plugin's static
@@ -77,7 +77,7 @@ install the latest release once phase 4 of
 [RFC 0002](https://github.com/tangency-labs/solidcraft/blob/main/docs/rfcs/0002-plugins.md)
 lands (install from a GitHub release, proposed in
 [#1221](https://github.com/tangency-labs/solidcraft/issues/1221#issuecomment-6862497847));
-it is not in SolidCraft 0.47.0, so the steps above are the way in today.
+it is not in SolidCraft 0.49.1, so the steps above are the way in today.
 
 ## Parameters
 
