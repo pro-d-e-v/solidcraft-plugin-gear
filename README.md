@@ -17,8 +17,10 @@ installed**.
 
 ## Status
 
-SolidCraft 0.49.1 runs the phase 1 wasm host (PR #15112), and this plugin
-(version 0.4.0) runs in it: install the release zip, and
+SolidCraft 0.53.0 runs the phase 1 wasm host (PR #15112), and this plugin
+(version 0.4.0) runs in it: `plugin check` reports no problems and
+`plugin test` passes 2 cases with `solidcraft-cli 0.53.0`. Install the
+release zip, and
 **Plugins › Создать шестерню…** or the **Model** tab opens the parameter dialog.
 The keyway fields appear only when the keyway is on. The plugin's static
 manifest is parsed by `craft-plugin`, and the tests run the component through
@@ -32,9 +34,10 @@ descriptions all come from the manifest's schema, which the host draws.
 
 ## Use it from the CLI
 
-The installed SolidCraft ships `solidcraft-cli.exe`, which runs the same engine
-the app does. You can drive the plugin's wasm component yourself and replay its
-commands into a real design file:
+SolidCraft publishes a separate `solidcraft-cli` download (asset
+`solidcraft-cli-<version>-windows-x64.zip` next to the app) that runs the same
+engine the app does. You can drive the plugin's wasm component yourself and
+replay its commands into a real design file:
 
 ```sh
 rustup target add wasm32-unknown-unknown
@@ -44,7 +47,7 @@ cargo build --release --target wasm32-unknown-unknown
 cargo run --example dump_commands -- gear.json teeth=31 module=3 thickness=12 bore_diameter=10 name=Pinion
 
 # Replay them with the app's own engine and save an openable design:
-"C:\Program Files\SolidCraft\solidcraft-cli.exe" run gear.json --save gear.sc
+solidcraft-cli run gear.json --save gear.sc
 ```
 
 Open `gear.sc` in SolidCraft: the gear is there, as native sketch and extrude
@@ -77,7 +80,7 @@ install the latest release once phase 4 of
 [RFC 0002](https://github.com/tangency-labs/solidcraft/blob/main/docs/rfcs/0002-plugins.md)
 lands (install from a GitHub release, proposed in
 [#1221](https://github.com/tangency-labs/solidcraft/issues/1221#issuecomment-6862497847));
-it is not in SolidCraft 0.49.1, so the steps above are the way in today.
+it is not in SolidCraft 0.53.0, so the steps above are the way in today.
 
 ## Parameters
 
