@@ -23,6 +23,7 @@ pub const ENTRY_NAME: &str = "gear";
 pub fn input_schema_json() -> Value {
     json!({
         "type": "object",
+        "x-solidcraft-icon": "icons/gear.svg",
         "required": ["teeth", "module", "pressure_angle", "thickness", "bore_diameter", "keyway", "keyway_width", "keyway_depth", "keyway_angle", "name"],
         "properties": {
             "teeth": { "type": "integer", "minimum": 6, "maximum": 200, "default": 20, "title": "Число зубьев", "description": "Сколько зубьев на шестерне." },

@@ -27,6 +27,7 @@ jobs:
         run: |
           mkdir -p stage/gear-generator
           cp plugin.json README.md LICENSE stage/gear-generator/
+          cp -r icons stage/gear-generator/
           wasm-tools component new \
             target/wasm32-unknown-unknown/release/solidcraft_plugin_gear.wasm \
             -o stage/gear-generator/gear-generator.wasm

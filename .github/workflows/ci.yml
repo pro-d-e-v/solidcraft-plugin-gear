@@ -9,7 +9,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     env:
-      SOLIDCRAFT_VERSION: v0.47.0
+      SOLIDCRAFT_VERSION: v0.68.0
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -31,6 +31,7 @@ jobs:
         run: |
           mkdir -p stage/gear-generator/tests
           cp plugin.json README.md LICENSE stage/gear-generator/
+          cp -r icons stage/gear-generator/
           cp tests/*.json stage/gear-generator/tests/
           wasm-tools component new \
             target/wasm32-unknown-unknown/release/solidcraft_plugin_gear.wasm \

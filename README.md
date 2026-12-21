@@ -18,7 +18,7 @@ installed**.
 ## Status
 
 SolidCraft 0.68.0 runs the phase 1 wasm host (PR #15112), and this plugin
-(version 0.4.0) runs in it: `plugin check` reports no problems and
+(version 0.4.1) runs in it: `plugin check` reports no problems and
 `plugin test` passes 2 cases with `solidcraft-cli 0.68.0`. Install the
 release zip, and
 **Plugins › Создать шестерню…** or the **Model** tab opens the parameter dialog.

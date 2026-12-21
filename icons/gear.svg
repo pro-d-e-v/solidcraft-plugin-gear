@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Gear</title>
+  <path d="M28.01 15.99L28.66 8.23L35.34 8.23L35.99 15.99L40.5 17.86L46.44 12.83L51.17 17.56L46.14 23.5L48.01 28.01L55.77 28.66L55.77 35.34L48.01 35.99L46.14 40.5L51.17 46.44L46.44 51.17L40.5 46.14L35.99 48.01L35.34 55.77L28.66 55.77L28.01 48.01L23.5 46.14L17.56 51.17L12.83 46.44L17.86 40.5L15.99 35.99L8.23 35.34L8.23 28.66L15.99 28.01L17.86 23.5L12.83 17.56L17.56 12.83L23.5 17.86Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="12" fill="none" stroke="#8e9faf" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="6.5" fill="#ffffff" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
