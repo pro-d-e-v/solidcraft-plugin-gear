@@ -196,7 +196,7 @@ fn the_keyway_cut_runs_after_the_gear() {
 fn the_merged_host_accepts_the_static_manifest() {
     let manifest = parsed_manifest();
     assert_eq!(manifest.id, "gear-generator");
-    assert_eq!(manifest.version, "0.4.0");
+    assert_eq!(manifest.version, env!("CARGO_PKG_VERSION"));
     assert_eq!(manifest.capabilities, vec!["commands@0.1".to_string()]);
     let runtime = manifest.runtime.expect("the manifest declares a runtime");
     assert_eq!(runtime.module, "gear-generator.wasm");
